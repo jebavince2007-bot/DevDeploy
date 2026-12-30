@@ -1,19 +1,23 @@
+from flask import Flask, jsonify
 
-from fastapi import FastAPI
+app = Flask(__name__)
 
-app = FastAPI()
+notes = [
+    {"id": 1, "title": "First note"},
+    {"id": 2, "title": "Second note"}
+]
 
-@app.get("/")
+@app.route("/")
 def home():
-    return {"message": "Welcome to DevDeploy Project"}
+    return jsonify({"message": "Welcome to DevDeploy Project"})
 
-@app.get("/notes")
+@app.route("/notes")
 def get_notes():
-    return [
-        {"id": 1, "title": "First note"},
-        {"id": 2, "title": "Second note"}
-    ]
+    return jsonify(notes)
 
-@app.get("/health")
+@app.route("/health")
 def health():
-    return {"status": "Application is running"}
+    return jsonify({"status": "ok"})
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000)

@@ -1,53 +1,51 @@
-# DevDeploy
+# DevDeploy: Automated Multi-Stage Docker & CI/CD Pipeline Hub
 
-DevDeploy is a simple web application built using FastAPI and Docker.
+## Project Description
+DevDeploy is a simple Python Flask web application packaged using Docker.
 
-## Features
+## Technologies Used
+- Python
+- Flask
+- Docker
+- Git and GitHub
 
-- Home page (`/`)
-- Notes page (`/notes`)
-- Health check (`/health`)
+## Application Routes
+- `/` - Displays a welcome message.
+- `/notes` - Displays a list of notes.
+- `/health` - Checks application health.
 
 ## Requirements
-
-- Python
-- Docker
-- FastAPI
-- Uvicorn
+- Python 3
+- Docker Desktop
+- Git
 
 ## Run Locally
-
-Install dependencies:
-
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python app.py
 ```
 
-Start the application:
-
-```bash
-python -m uvicorn app:app --reload
-```
-
-Open `http://localhost:8000` in your browser.
+Open: http://localhost:8000
 
 ## Build Docker Image
-
 ```bash
 docker build -t devdeploy .
 ```
 
 ## Run Docker Container
-
 ```bash
-docker run -p 8000:8000 devdeploy
+docker run -d --name devdeploy-app -p 8000:8000 devdeploy
 ```
 
-Open `http://localhost:8000` in your browser.
+## View Docker Logs
+```bash
+docker logs devdeploy-app
+```
 
-## Technologies Used
+## Stop Docker Container
+```bash
+docker stop devdeploy-app
+```
 
-- Python
-- FastAPI
-- Docker
-- Git and GitHub
+## GitHub Repository
+https://github.com/jebavince2007-bot/DevDeploy
