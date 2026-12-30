@@ -14,6 +14,7 @@ DATABASE_URL = (
     + os.getenv("POSTGRES_DB", "devdeploy")
 )
 
+
 def connect_db():
     for attempt in range(10):
         try:
@@ -23,6 +24,7 @@ def connect_db():
             time.sleep(3)
 
     raise Exception("Database connection failed")
+
 
 def create_table():
     conn = connect_db()
@@ -39,13 +41,16 @@ def create_table():
     cur.close()
     conn.close()
 
+
 @app.route("/")
 def home():
     return jsonify({"message": "Welcome to DevDeploy Project"})
 
+
 @app.route("/health")
 def health():
     return jsonify({"status": "ok"})
+
 
 @app.route("/notes", methods=["GET"])
 def get_notes():
@@ -60,6 +65,7 @@ def get_notes():
 
     notes = [{"id": row[0], "title": row[1]} for row in rows]
     return jsonify(notes)
+
 
 @app.route("/notes", methods=["POST"])
 def add_note():
@@ -86,6 +92,7 @@ def add_note():
         "id": note_id,
         "title": data["title"]
     }), 201
+
 
 if __name__ == "__main__":
     create_table()
