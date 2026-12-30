@@ -1,51 +1,46 @@
-# DevDeploy: Automated Multi-Stage Docker & CI/CD Pipeline Hub
+PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> docker compose down
+[+] down 3/3
+ ✔ Container devdeplo... Removed 5.2s
+ ✔ Container devdeplo... Removed 1.3s
+ ✔ Network devdeploy_... Removed 0.4s
+PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> docker compose up -d
+[+] up 3/3
+ ✔ Network devdeploy_... Created 0.2s
+ ✔ Container devdeplo... Started 1.3s
+ ✔ Container devdeplo... Started 1.7s
+PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
 
-## Project Description
-DevDeploy is a simple Python Flask web application packaged using Docker.
+id title                 
+-- -----                 
+ 1 My First Database Note
 
-## Technologies Used
-- Python
-- Flask
-- Docker
-- Git and GitHub
 
-## Application Routes
-- `/` - Displays a welcome message.
-- `/notes` - Displays a list of notes.
-- `/health` - Checks application health.
+PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
 
-## Requirements
-- Python 3
-- Docker Desktop
-- Git
+id title                 
+-- -----                 
+ 1 My First Database Note
 
-## Run Locally
-```bash
-python -m pip install -r requirements.txt
-python app.py
-```
 
-Open: http://localhost:8000
+PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
 
-## Build Docker Image
-```bash
-docker build -t devdeploy .
-```
+id title                 
+-- -----                 
+ 1 My First Database Note
 
-## Run Docker Container
-```bash
-docker run -d --name devdeploy-app -p 8000:8000 devdeploy
-```
 
-## View Docker Logs
-```bash
-docker logs devdeploy-app
-```
+PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
 
-## Stop Docker Container
-```bash
-docker stop devdeploy-app
-```
+id title                 
+-- -----                 
+ 1 My First Database Note
 
-## GitHub Repository
-https://github.com/jebavince2007-bot/DevDeploy
+
+PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
+
+id title                 
+-- -----                 
+ 1 My First Database Note
+
+
+PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> 
