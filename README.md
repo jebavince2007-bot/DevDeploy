@@ -1,3 +1,4 @@
+
 ![DevDeploy CI](https://github.com/jebavince2007-bot/DevDeploy/actions/workflows/ci.yml/badge.svg)
 
 # DevDeploy: Automated Multi-Stage Docker & CI/CD Pipeline Hub
@@ -36,21 +37,23 @@ The project demonstrates how to develop, test, containerize, and automate a web 
 
 ## 4. Project Structure
 
-    DevDeploy/
-    ├── .github/
-    │   └── workflows/
-    │       └── ci.yml
-    ├── tests/
-    │   └── test_app.py
-    ├── app.py
-    ├── Dockerfile
-    ├── docker-compose.yml
-    ├── requirements.txt
-    ├── requirements-dev.txt
-    ├── .env.example
-    ├── .dockerignore
-    ├── .gitignore
-    └── README.md
+```text
+DevDeploy/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── tests/
+│   └── test_app.py
+├── app.py
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── requirements-dev.txt
+├── .env.example
+├── .dockerignore
+├── .gitignore
+└── README.md
+```
 
 ## 5. Requirements
 
@@ -63,27 +66,37 @@ The project demonstrates how to develop, test, containerize, and automate a web 
 
 ### Step 1: Clone the Repository
 
-    git clone https://github.com/jebavince2007-bot/DevDeploy.git
+```powershell
+git clone https://github.com/jebavince2007-bot/DevDeploy.git
+```
 
 ### Step 2: Open the Project Folder
 
-    cd DevDeploy
+```powershell
+cd DevDeploy
+```
 
 ### Step 3: Create the Environment File
 
-    Copy-Item .env.example .env
+```powershell
+Copy-Item .env.example .env
+```
 
 ### Step 4: Start the Application
 
-    docker compose up -d --build
+```powershell
+docker compose up -d --build
+```
 
 ### Step 5: Check Running Containers
 
-    docker compose ps
+```powershell
+docker compose ps
+```
 
 ### Step 6: Open the Application
 
-    http://localhost:8000
+http://localhost:8000
 
 ## 7. API Endpoints
 
@@ -96,31 +109,35 @@ The project demonstrates how to develop, test, containerize, and automate a web 
 
 ### Example: Create a Note
 
-POST request URL:
+**POST request URL:**
 
-    http://localhost:8000/notes
+```text
+http://localhost:8000/notes
+```
 
-JSON request body:
+**JSON request body:**
 
-    {
-      "title": "My First Note"
-    }
+```json
+{
+  "title": "My First Note"
+}
+```
 
-Successful response:
-- HTTP status code: 201
+**Successful response:** HTTP status code: 201
 
-Empty title response:
-- HTTP status code: 400
+**Empty title response:** HTTP status code: 400
 
 ## 8. Automated Testing
 
 The project uses Pytest for automated testing.
 
-Run the tests:
+**Run the tests:**
 
-    python -m pytest -v
+```powershell
+python -m pytest -v
+```
 
-Current test cases:
+**Current test cases:**
 
 1. Health endpoint test.
 2. Home endpoint test.
@@ -130,27 +147,37 @@ Current test cases:
 
 The project uses Flake8 to check Python code quality.
 
-Run:
+**Run:**
 
-    python -m flake8 app.py tests
+```powershell
+python -m flake8 app.py tests
+```
 
 ## 10. Docker Commands
 
-Start the application:
+**Start the application:**
 
-    docker compose up -d --build
+```powershell
+docker compose up -d --build
+```
 
-Check running containers:
+**Check running containers:**
 
-    docker compose ps
+```powershell
+docker compose ps
+```
 
-View application logs:
+**View application logs:**
 
-    docker compose logs app
+```powershell
+docker compose logs app
+```
 
-Stop the containers:
+**Stop the containers:**
 
-    docker compose down
+```powershell
+docker compose down
+```
 
 ## 11. Multi-Stage Docker Build
 
@@ -189,7 +216,7 @@ The CI badge at the top displays the workflow status.
 
 ## 13. GitHub Repository
 
-Repository URL:
+**Repository URL:**
 
 https://github.com/jebavince2007-bot/DevDeploy
 
