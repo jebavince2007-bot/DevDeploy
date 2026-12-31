@@ -1,3 +1,4 @@
+
 from app import app
 
 
@@ -25,3 +26,7 @@ def test_empty_note():
 
     assert response.status_code == 400
     assert response.json == {"error": "Title is required"}
+
+
+def test_intentional_failure():
+    assert 1 == 2
