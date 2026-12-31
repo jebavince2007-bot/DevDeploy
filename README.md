@@ -37,21 +37,23 @@ The project demonstrates how to develop, test, containerize, and automate a web 
 
 ## 4. Project Structure
 
-    DevDeploy/
-    ├── .github/
-    │   └── workflows/
-    │       └── ci.yml
-    ├── tests/
-    │   └── test_app.py
-    ├── app.py
-    ├── Dockerfile
-    ├── docker-compose.yml
-    ├── requirements.txt
-    ├── requirements-dev.txt
-    ├── .env.example
-    ├── .dockerignore
-    ├── .gitignore
-    └── README.md
+```text
+DevDeploy/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── tests/
+│   └── test_app.py
+├── app.py
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── requirements-dev.txt
+├── .env.example
+├── .dockerignore
+├── .gitignore
+└── README.md
+```
 
 ## 5. Requirements
 
