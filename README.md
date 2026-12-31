@@ -1,46 +1,48 @@
-PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> docker compose down
-[+] down 3/3
- ✔ Container devdeplo... Removed 5.2s
- ✔ Container devdeplo... Removed 1.3s
- ✔ Network devdeploy_... Removed 0.4s
-PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> docker compose up -d
-[+] up 3/3
- ✔ Network devdeploy_... Created 0.2s
- ✔ Container devdeplo... Started 1.3s
- ✔ Container devdeplo... Started 1.7s
-PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
+![DevDeploy CI](https://github.com/jebavince2007-bot/DevDeploy/actions/workflows/ci.yml/badge.svg)
 
-id title                 
--- -----                 
- 1 My First Database Note
+# DevDeploy: Automated Multi-Stage Docker & CI/CD Pipeline Hub
 
+## Project Description
 
-PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
+DevDeploy is a Python Flask application that demonstrates Docker containerization, PostgreSQL database integration, automated testing, and Continuous Integration using GitHub Actions.
 
-id title                 
--- -----                 
- 1 My First Database Note
+## Technologies Used
 
+- Python
+- Flask
+- PostgreSQL
+- Docker
+- Docker Compose
+- Pytest
+- Flake8
+- GitHub Actions
 
-PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
+## Features
 
-id title                 
--- -----                 
- 1 My First Database Note
+- Home page API
+- Health check API
+- Create and view notes
+- PostgreSQL database storage
+- Docker containerization
+- Multi-stage Docker build
+- Automated testing and code linting
+- GitHub Actions CI pipeline
 
+## Project Structure
 
-PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
-
-id title                 
--- -----                 
- 1 My First Database Note
-
-
-PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> Invoke-RestMethod -Uri http://localhost:8000/notes -Method GET
-
-id title                 
--- -----                 
- 1 My First Database Note
-
-
-PS C:\Users\JEBAVINCEBALAROSINI\Downloads\DevDeploy> 
+```text
+DevDeploy/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── tests/
+│   └── test_app.py
+├── app.py
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── requirements-dev.txt
+├── .env.example
+├── .dockerignore
+├── .gitignore
+└── README.md
