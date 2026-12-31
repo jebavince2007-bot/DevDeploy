@@ -37,23 +37,21 @@ The project demonstrates how to develop, test, containerize, and automate a web 
 
 ## 4. Project Structure
 
-```text
-DevDeploy/
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── tests/
-│   └── test_app.py
-├── app.py
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-├── requirements-dev.txt
-├── .env.example
-├── .dockerignore
-├── .gitignore
-└── README.md
-```
+    DevDeploy/
+    ├── .github/
+    │   └── workflows/
+    │       └── ci.yml
+    ├── tests/
+    │   └── test_app.py
+    ├── app.py
+    ├── Dockerfile
+    ├── docker-compose.yml
+    ├── requirements.txt
+    ├── requirements-dev.txt
+    ├── .env.example
+    ├── .dockerignore
+    ├── .gitignore
+    └── README.md
 
 ## 5. Requirements
 
@@ -66,13 +64,13 @@ DevDeploy/
 
 ### Step 1: Clone the Repository
 
-```powershell
+```bash
 git clone https://github.com/jebavince2007-bot/DevDeploy.git
 ```
 
 ### Step 2: Open the Project Folder
 
-```powershell
+```bash
 cd DevDeploy
 ```
 
@@ -84,13 +82,13 @@ Copy-Item .env.example .env
 
 ### Step 4: Start the Application
 
-```powershell
+```bash
 docker compose up -d --build
 ```
 
 ### Step 5: Check Running Containers
 
-```powershell
+```bash
 docker compose ps
 ```
 
@@ -133,7 +131,7 @@ The project uses Pytest for automated testing.
 
 **Run the tests:**
 
-```powershell
+```bash
 python -m pytest -v
 ```
 
@@ -149,7 +147,7 @@ The project uses Flake8 to check Python code quality.
 
 **Run:**
 
-```powershell
+```bash
 python -m flake8 app.py tests
 ```
 
@@ -157,25 +155,25 @@ python -m flake8 app.py tests
 
 **Start the application:**
 
-```powershell
+```bash
 docker compose up -d --build
 ```
 
 **Check running containers:**
 
-```powershell
+```bash
 docker compose ps
 ```
 
 **View application logs:**
 
-```powershell
+```bash
 docker compose logs app
 ```
 
 **Stop the containers:**
 
-```powershell
+```bash
 docker compose down
 ```
 
