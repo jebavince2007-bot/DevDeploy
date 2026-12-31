@@ -147,13 +147,13 @@ GitHub Actions automatically runs the CI workflow when code is pushed to the mai
 
 The workflow performs these steps:
 
-1. Checkout the repository.
+1. Checkout repository.
 2. Set up Python.
 3. Install application dependencies.
 4. Install development dependencies.
 5. Run Flake8.
 6. Run Pytest.
-7. Build the Docker image.
+7. Build Docker image.
 
 If a test or code quality check fails, the workflow reports a failure.
 
