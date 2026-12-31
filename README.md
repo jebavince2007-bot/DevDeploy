@@ -2,11 +2,13 @@
 
 # DevDeploy: Automated Multi-Stage Docker & CI/CD Pipeline Hub
 
-## Project Description
+## 1. Project Description
 
 DevDeploy is a Python Flask application that demonstrates Docker containerization, PostgreSQL database integration, automated testing, and Continuous Integration using GitHub Actions.
 
-## Technologies Used
+The project demonstrates how to develop, test, containerize, and automate a web application using DevOps tools.
+
+## 2. Technologies Used
 
 - Python
 - Flask
@@ -15,20 +17,24 @@ DevDeploy is a Python Flask application that demonstrates Docker containerizatio
 - Docker Compose
 - Pytest
 - Flake8
+- Git
 - GitHub Actions
 
-## Features
+## 3. Features
 
 - Home page API
 - Health check API
-- Create and view notes
-- PostgreSQL database storage
+- Create new notes
+- View saved notes
+- PostgreSQL database integration
+- Persistent database storage
 - Docker containerization
 - Multi-stage Docker build
-- Automated testing and code linting
-- GitHub Actions CI pipeline
+- Automated testing using Pytest
+- Code quality checking using Flake8
+- Automated CI pipeline using GitHub Actions
 
-## Project Structure
+## 4. Project Structure
 
     DevDeploy/
     ├── .github/
@@ -46,52 +52,51 @@ DevDeploy is a Python Flask application that demonstrates Docker containerizatio
     ├── .gitignore
     └── README.md
 
-## How to Run the Project
-
-### Requirements
+## 5. Requirements
 
 - Python
 - Docker Desktop
 - Git
+- GitHub account
 
-### Steps
+## 6. How to Run the Project
 
-1. Clone the repository:
+### Step 1: Clone the Repository
 
-       git clone https://github.com/jebavince2007-bot/DevDeploy.git
+    git clone https://github.com/jebavince2007-bot/DevDeploy.git
 
-2. Open the project folder:
+### Step 2: Open the Project Folder
 
-       cd DevDeploy
+    cd DevDeploy
 
-3. Create the environment file:
+### Step 3: Create the Environment File
 
-       Copy-Item .env.example .env
+    Copy-Item .env.example .env
 
-4. Start the application:
+### Step 4: Start the Application
 
-       docker compose up -d --build
+    docker compose up -d --build
 
-5. Check the running containers:
+### Step 5: Check Running Containers
 
-       docker compose ps
+    docker compose ps
 
-6. Open the application:
+### Step 6: Open the Application
 
-       http://localhost:8000
+    http://localhost:8000
 
-## API Endpoints
+## 7. API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | Welcome message |
-| GET | /health | Health status |
-| GET | /notes | View all notes |
-| POST | /notes | Create a note |
+| GET | / | Displays welcome message |
+| GET | /health | Checks application health |
+| GET | /notes | Displays all saved notes |
+| POST | /notes | Creates a new note |
 
-### Create a Note
+### Example: Create a Note
 
-Send a POST request to:
+POST request URL:
 
     http://localhost:8000/notes
 
@@ -101,51 +106,74 @@ JSON request body:
       "title": "My First Note"
     }
 
-A successful request returns HTTP status code 201.
+Successful response:
+- HTTP status code: 201
 
-An empty title returns HTTP status code 400.
+Empty title response:
+- HTTP status code: 400
 
-## Automated Testing
+## 8. Automated Testing
 
-Run tests using:
+The project uses Pytest for automated testing.
+
+Run the tests:
 
     python -m pytest -v
 
-The current test suite checks:
+Current test cases:
 
-- Health endpoint
-- Home endpoint
-- Empty note validation
+1. Health endpoint test.
+2. Home endpoint test.
+3. Empty note validation test.
 
-## Code Quality Checking
+## 9. Code Quality Checking
 
-Run Flake8:
+The project uses Flake8 to check Python code quality.
+
+Run:
 
     python -m flake8 app.py tests
 
-## Docker Commands
+## 10. Docker Commands
 
-Start containers:
+Start the application:
 
     docker compose up -d --build
 
-Check containers:
+Check running containers:
 
     docker compose ps
-
-Stop containers:
-
-    docker compose down
 
 View application logs:
 
     docker compose logs app
 
-## CI/CD Pipeline
+Stop the containers:
 
-GitHub Actions automatically runs the CI workflow when code is pushed to the main branch or when a pull request is created.
+    docker compose down
 
-The workflow performs these steps:
+## 11. Multi-Stage Docker Build
+
+The project uses a multi-stage Dockerfile.
+
+### Builder Stage
+
+- Uses Python 3.12 slim image.
+- Installs application dependencies.
+- Prepares dependencies for the final image.
+
+### Final Stage
+
+- Uses Python 3.12 slim image.
+- Copies installed application dependencies.
+- Copies application files.
+- Starts the Flask application.
+
+## 12. CI/CD Pipeline Using GitHub Actions
+
+GitHub Actions automatically executes the CI workflow when code is pushed to the main branch or when a pull request is created.
+
+### CI Pipeline Steps
 
 1. Checkout repository.
 2. Set up Python.
@@ -155,19 +183,18 @@ The workflow performs these steps:
 6. Run Pytest.
 7. Build Docker image.
 
-If a test or code quality check fails, the workflow reports a failure.
+If linting or testing fails, the workflow reports a failure.
 
-## Multi-Stage Docker Build
+The CI badge at the top displays the workflow status.
 
-The project uses a multi-stage Dockerfile.
+## 13. GitHub Repository
 
-- Builder Stage: Installs application dependencies.
-- Final Stage: Copies the required dependencies and application files into the final image.
-
-## GitHub Repository
+Repository URL:
 
 https://github.com/jebavince2007-bot/DevDeploy
 
-## Conclusion
+## 14. Conclusion
 
-DevDeploy demonstrates a basic DevOps workflow using Flask, PostgreSQL, Docker, automated testing, code quality checking, and GitHub Actions.
+DevDeploy demonstrates a basic DevOps workflow using Python Flask, PostgreSQL, Docker, Docker Compose, Pytest, Flake8, and GitHub Actions.
+
+The project demonstrates application development, database integration, containerization, automated testing, and Continuous Integration.
