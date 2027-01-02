@@ -88,7 +88,7 @@ def create_table():
 @app.route("/")
 def home():
     return jsonify({
-        "message": "Welcome to DevDeploy Project"
+        "message": "Welcome to DevDeploy - Week 4 Cloud Deployment"
     })
 
 

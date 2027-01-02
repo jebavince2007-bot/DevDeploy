@@ -24,6 +24,7 @@ class FakeConnection:
         pass
 
 
+# Test health check
 def test_health():
     with patch(
         "app.connect_db",
@@ -36,6 +37,7 @@ def test_health():
     assert response.json == {"status": "ok"}
 
 
+# Test home page
 def test_home():
     client = app.test_client()
 
@@ -43,19 +45,23 @@ def test_home():
 
     assert response.status_code == 200
     assert response.json == {
-        "message": "Welcome to DevDeploy Project"
+        "message": "Welcome to DevDeploy - Week 4 Cloud Deployment"
     }
 
 
+# Test empty note
 def test_empty_note():
     client = app.test_client()
 
     response = client.post("/notes", json={})
 
     assert response.status_code == 400
-    assert response.json == {"error": "Title is required"}
+    assert response.json == {
+        "error": "Title is required"
+    }
 
 
+# Test note creation
 def test_create_note():
     with patch(
         "app.connect_db",
