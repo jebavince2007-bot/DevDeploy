@@ -19,4 +19,5 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["python", "app.py"]
+# Create database table and start Gunicorn
+CMD ["sh", "-c", "python -c 'from app import create_table; create_table()' && exec gunicorn --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 4 --timeout 120 app:app"]
