@@ -1,11 +1,36 @@
-from app import app
 from unittest.mock import patch
+from app import app
+
+
+class FakeCursor:
+    def execute(self, query, values=None):
+        pass
+
+    def fetchone(self):
+        return (1,)
+
+    def close(self):
+        pass
+
+
+class FakeConnection:
+    def cursor(self):
+        return FakeCursor()
+
+    def commit(self):
+        pass
+
+    def close(self):
+        pass
 
 
 def test_health():
-    client = app.test_client()
-
-    response = client.get("/health")
+    with patch(
+        "app.connect_db",
+        return_value=FakeConnection()
+    ):
+        client = app.test_client()
+        response = client.get("/health")
 
     assert response.status_code == 200
     assert response.json == {"status": "ok"}
@@ -32,27 +57,10 @@ def test_empty_note():
 
 
 def test_create_note():
-    class FakeCursor:
-        def execute(self, query, values):
-            pass
-
-        def fetchone(self):
-            return (1,)
-
-        def close(self):
-            pass
-
-    class FakeConnection:
-        def cursor(self):
-            return FakeCursor()
-
-        def commit(self):
-            pass
-
-        def close(self):
-            pass
-
-    with patch("app.connect_db", return_value=FakeConnection()):
+    with patch(
+        "app.connect_db",
+        return_value=FakeConnection()
+    ):
         client = app.test_client()
 
         response = client.post(
